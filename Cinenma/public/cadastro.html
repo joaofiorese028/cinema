@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cinema CRUD - Cadastro de Clientes</title>
+    <style>
+        /* Cores baseadas na imagem WhatsApp Image 2026-06-03 at 20.11.47.jpeg */
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px; 
+            background-color: #000000; 
+            color: #ffffff;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff0000;
+            padding-bottom: 8px;
+        }
+        .container { 
+            display: flex; 
+            gap: 40px; 
+            justify-content: center;
+        }
+        /* Boxes adaptadas como os cards cinzas da imagem */
+        .box { 
+            background: #1f1f1f; 
+            padding: 25px; 
+            border-radius: 12px; 
+            width: 45%; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        /* Inputs estilizados para o modo escuro (Campos do arquivo ecommerce_clientes.pdf) */
+        input { 
+            display: block; 
+            width: 100%; 
+            margin-bottom: 15px; 
+            padding: 12px; 
+            box-sizing: border-box; 
+            background-color: #333333;
+            border: 1px solid #444444;
+            color: #ffffff;
+            border-radius: 6px;
+        }
+        input::placeholder {
+            color: #888888;
+        }
+        input:focus {
+            outline: none;
+            border-color: #ff0000;
+        }
+        /* Botão Principal Vermelho */
+        button { 
+            background-color: #ff0000; 
+            color: white; 
+            border: none; 
+            padding: 12px 20px; 
+            cursor: pointer; 
+            border-radius: 6px; 
+            font-weight: bold; 
+            width: 100%;
+            transition: background 0.2s;
+        }
+        button:hover { 
+            background-color: #cc0000; 
+        }
+        /* Botão de Excluir Cinza Escuro */
+        .btn-danger { 
+            background-color: #333333; 
+            color: #ffffff;
+            border: 1px solid #444444;
+            padding: 6px 12px;
+            width: auto;
+        }
+        .btn-danger:hover { 
+            background-color: #ff0000;
+            border-color: #ff0000;
+        }
+        /* Tabela do Painel */
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 15px; 
+        }
+        th, td { 
+            padding: 12px; 
+            text-align: left; 
+            border-bottom: 1px solid #333333;
+        }
+        th { 
+            background-color: #151515; 
+            color: #ff0000;
+            font-weight: bold;
+        }
+        td {
+            color: #e0e0e0;
+        }
+        tr:hover td {
+            color: #ffffff;
+            background-color: #252525;
+        }
+        /* Mensagens de feedback */
+        #mensagem { 
+            font-weight: bold; 
+            margin-bottom: 20px; 
+            color: #ff0000; 
+            text-align: center;
+        }
+    </style>
+
+   
+
+</head>
+<body>
+
+    <h1>Painel do Cinema - Clube Fidelidade</h1>
+    <div id="mensagem"></div>
+
+    <div class="container">
+        <!-- FORMULÁRIO DE CADASTRO (Campos originais do PDF) -->
+        <div class="box">
+            <h2>Cadastrar Cliente</h2>
+            <input id="nome" placeholder="Nome completo">
+            <input id="email" placeholder="E-mail">
+            <input id="senha" type="password" placeholder="Senha">
+            <button onclick="cadastrarCliente()">Salvar cliente</button>
+        </div>
+
+        <!-- TABELA DE LISTAGEM (Campos originais do PDF) -->
+        <div class="box">
+            <h2>Clientes Cadastrados</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaClientes">
+                    <!-- Inserido dinamicamente via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+
+        // Ponte de comunicação com a API
+        async function api(caminho, opcoes = {}) {
+            const resposta = await fetch(API_BASE + caminho, {
+                method: opcoes.method || 'GET',
+                headers: { 'Content-Type': 'application/json' },
+                body: opcoes.body ? JSON.stringify(opcoes.body) : undefined
+            });
+            const dados = await resposta.json();
+            if (!resposta.ok) throw new Error(dados.erro || 'Erro na requisição.');
+            return dados;
+        }
+
+        // Captura os dados e envia para salvar
+        async function cadastrarCliente() {
+            const cliente = {
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value,
+                senha: document.getElementById('senha').value
+            };
+
+            try {
+                await api('/clientes', {
+                    method: 'POST',
+                    body: cliente
+                });
+                document.getElementById('mensagem').innerText = 'Cliente cadastrado com sucesso!';
+                limparCampos();
+                carregarClientes();
+            } catch (erro) {
+                document.getElementById('mensagem').innerText = erro.message;
+            }
+        }
+
+        // Carrega a lista na tabela HTML
+        async function carregarClientes() {
+            try {
+                const clientes = await api('/clientes');
+                const tabela = document.getElementById('tabelaClientes');
+                tabela.innerHTML = '';
+
+                clientes.forEach((cliente) => {
+                    tabela.innerHTML += `
+                    <tr>
+                        <td>${cliente.id}</td>
+                        <td><strong>${cliente.nome}</strong></td>
+                        <td>${cliente.email}</td>
+                        <td>
+                            <button class="btn-danger" onclick="excluirCliente(${cliente.id})">Excluir</button>
+                        </td>
+                    </tr>`;
+                });
+            } catch (erro) {
+                console.error("Erro ao carregar clientes:", erro);
+            }
+        }
+
+        // Remove o cliente pelo ID
+        async function excluirCliente(id) {
+            if (!confirm('Deseja excluir este cliente?')) return;
+            
+            try {
+                await api('/clientes/' + id, { method: 'DELETE' });
+                document.getElementById('mensagem').innerText = 'Cliente removido com sucesso.';
+                carregarClientes();
+            } catch (erro) {
+                document.getElementById('mensagem').innerText = erro.message;
+            }
+        }
+
+        function limparCampos() {
+            document.getElementById('nome').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('senha').value = '';
+        }
+
+        // Inicializa a tabela ao abrir a página
+        carregarClientes();
+    </script>
+</body>
+</html>
