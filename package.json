@@ -1,0 +1,13 @@
+{
+  "name": "cinema",
+  "version": "1.0.0",
+  "description": "Aplicacao web de cinema com frontend estatico e API Node.js.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

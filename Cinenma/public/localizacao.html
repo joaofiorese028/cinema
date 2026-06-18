@@ -1,95 +1,49 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Localização</title>
-
+  <title>Localizacao</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-
   <header class="topo">
-    <h1>Localização do Cinema</h1>
-    <p>Veja onde estamos localizados</p>
+    <h1>Localizacao</h1>
+    <p>Encontre o cinema e unidades proximas.</p>
   </header>
 
- 
   <nav class="menu">
-    <a href="index.html">Início</a>
+    <a href="index.html">Inicio</a>
     <a href="filmes.html">Filmes</a>
     <a href="teatro.html">Teatro</a>
     <a href="combos.html">Snack Bar</a>
-    <a href="localizacao.html">Localização</a>
+    <a href="localizacao.html">Localizacao</a>
     <a href="cadastro.html">Cadastro</a>
   </nav>
 
-
   <main class="container">
-
-    <!-- LOCALIZAÇÃO -->
-
     <section class="localizacao-box">
-
-      <h2>Nosso Cinema</h2>
-
-      <p>
-        Avenida Principal, 500 - Centro
-      </p>
-
-      <p>
-        Cachoeiro de Itapemirim - ES
-      </p>
-
-      <!-- MAPA -->
-
+      <h2>Endereco Principal</h2>
+      <p>Avenida Principal, 500 - Centro</p>
+      <p>Cachoeiro de Itapemirim - ES</p>
       <div class="mapa">
-
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14982.861884859847!2d-41.125361!3d-20.848988"
           width="100%"
           height="400"
           style="border:0;"
-          allowfullscreen=""
           loading="lazy">
         </iframe>
-
       </div>
-
     </section>
 
-    <!-- CINEMAS PRÓXIMOS -->
-
-    <section class="cinemas-proximos">
-
-      <h2>Cinemas Próximos</h2>
-
-      <div class="grid-cinemas">
-
-        <div class="cinema-card">
-          <h3>Cinema Center</h3>
-          <p>Centro - Cachoeiro</p>
-        </div>
-
-        <div class="cinema-card">
-          <h3>Cine Sul</h3>
-          <p>Shopping Sul</p>
-        </div>
-
-        <div class="cinema-card">
-          <h3>Movie Star</h3>
-          <p>Gilberto Machado</p>
-        </div>
-
-      </div>
-
+    <section class="cartaz">
+      <h2>Cinemas Proximos</h2>
+      <div id="lista-cinemas" class="grid-cinemas"></div>
     </section>
-
   </main>
 
+  <script src="js/api.js"></script>
+  <script src="js/localizacao.js"></script>
 </body>
-
 </html>

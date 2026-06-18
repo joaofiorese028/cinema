@@ -169,6 +169,7 @@ section h2 {
   border-radius: 20px;
   overflow: hidden;
   flex-shrink: 0;
+  border: 1px solid #2d2d2d;
 }
 
 .filme-card img {
@@ -182,6 +183,16 @@ section h2 {
   text-align: center;
   padding: 15px;
   font-size: 22px;
+}
+
+.filme-card p,
+.teatro-card p,
+.combo-card p,
+.cinema-card p {
+  padding: 0 15px 15px;
+  margin: 0;
+  color: #d1d1d1;
+  line-height: 1.5;
 }
 
 /* ================================================= */
@@ -242,6 +253,11 @@ section h2 {
   padding: 15px;
 }
 
+.preco {
+  color: #ff4d4d;
+  font-weight: bold;
+}
+
 /* ================================================= */
 /* ================= LOCALIZAÇÃO =================== */
 /* ================================================= */
@@ -266,6 +282,28 @@ section h2 {
   padding: 20px;
   border-radius: 20px;
   text-align: center;
+}
+
+.texto-centro {
+  text-align: center;
+  color: #d1d1d1;
+  max-width: 700px;
+  margin: 0 auto 20px;
+}
+
+.acoes-centro {
+  display: flex;
+  justify-content: center;
+}
+
+.feedback {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+}
+
+.erro {
+  color: #ff6b6b;
 }
 
 .filme-card {
@@ -507,5 +545,44 @@ section h2 {
     flex-wrap: wrap;
     gap: 10px;
     margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .topo h1 {
+    font-size: 34px;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  section h2 {
+    font-size: 28px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .grid-filmes,
+  .carrossel-combos,
+  .grid-cinemas,
+  .grid-teatro {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .filme-card,
+  .combo-card,
+  .teatro-card,
+  .cinema-card {
+    min-width: 100%;
+    width: 100%;
+  }
+
+  .ingresso-card {
+    display: block;
+  }
 }
 
